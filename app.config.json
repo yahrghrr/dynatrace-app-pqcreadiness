@@ -1,0 +1,56 @@
+{
+  "$schema": "./.dt-app/app.config.schema.json",
+  "environmentUrl": "https://abc12345.apps.dynatrace.com/",
+  "app": {
+    "name": "PQC Readiness",
+    "version": "0.1.0",
+    "description": "Shows how ready your endpoints are for post-quantum cryptography, using data already in Dynatrace.",
+    "id": "my.pqc.readiness",
+    "scopes": [
+      {
+        "name": "storage:buckets:read",
+        "comment": "Needed to read any data in Grail"
+      },
+      {
+        "name": "storage:logs:read",
+        "comment": "TLS probe results, web server logs and CloudTrail"
+      },
+      {
+        "name": "storage:events:read",
+        "comment": "Synthetic monitor results"
+      },
+      {
+        "name": "storage:spans:read",
+        "comment": "TLS versions recorded on spans"
+      },
+      {
+        "name": "storage:security.events:read",
+        "comment": "Vulnerable crypto components"
+      },
+      {
+        "name": "storage:entities:read",
+        "comment": "Technologies and hosts found by OneAgent"
+      },
+      {
+        "name": "storage:smartscape:read",
+        "comment": "Processes that listen on TLS ports"
+      },
+      {
+        "name": "state:user-app-states:read",
+        "comment": "Load your personal queries"
+      },
+      {
+        "name": "state:user-app-states:write",
+        "comment": "Save your personal queries"
+      },
+      {
+        "name": "app-settings:objects:read",
+        "comment": "Load shared queries and score settings"
+      },
+      {
+        "name": "app-settings:objects:write",
+        "comment": "Save shared queries and score settings"
+      }
+    ]
+  }
+}

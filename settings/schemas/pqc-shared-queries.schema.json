@@ -1,0 +1,39 @@
+{
+  "dynatrace": "1",
+  "schemaId": "pqc-shared-queries",
+  "version": "1.0.0",
+  "displayName": "Shared queries",
+  "description": "Queries edited in the PQC Readiness app and saved for everyone. Edit them in the app, which checks them first.",
+  "multiObject": true,
+  "maxObjects": 50,
+  "ordered": false,
+  "maturity": "GENERAL_AVAILABILITY",
+  "ownerBasedAccessControl": false,
+  "summaryPattern": "{queryId}",
+  "properties": {
+    "queryId": {
+      "displayName": "Query",
+      "description": "Which built-in query this replaces",
+      "type": "text",
+      "default": "",
+      "nullable": false,
+      "constraints": [{ "type": "NOT_BLANK" }, { "type": "UNIQUE" }]
+    },
+    "dql": {
+      "displayName": "DQL",
+      "description": "The query text",
+      "type": "text",
+      "subType": "multiline",
+      "default": "",
+      "nullable": false,
+      "constraints": [{ "type": "NOT_BLANK" }, { "type": "LENGTH", "maxLength": 20000 }]
+    },
+    "basedOn": {
+      "displayName": "Based on",
+      "description": "Fingerprint of the built-in query at the time of the edit",
+      "type": "text",
+      "default": "",
+      "nullable": false
+    }
+  }
+}
