@@ -1,0 +1,251 @@
+{
+  "dynatrace": "1",
+  "schemaId": "pqc-scoring",
+  "version": "1.0.0",
+  "displayName": "Readiness score",
+  "description": "Weights, bands, tracked endpoints and library versions for the readiness score.",
+  "multiObject": false,
+  "maturity": "GENERAL_AVAILABILITY",
+  "ownerBasedAccessControl": false,
+  "types": {
+    "Endpoint": {
+      "type": "object",
+      "displayName": "Endpoint",
+      "description": "",
+      "summaryPattern": "{endpoint}",
+      "properties": {
+        "endpoint": {
+          "displayName": "Endpoint",
+          "description": "host:port, for example shop.example.com:443",
+          "type": "text",
+          "default": "",
+          "nullable": false,
+          "constraints": [
+            {
+              "type": "NOT_BLANK"
+            }
+          ]
+        },
+        "criticality": {
+          "displayName": "Criticality",
+          "description": "1 is low, 3 is high",
+          "type": "integer",
+          "default": 1,
+          "nullable": false,
+          "constraints": [
+            {
+              "type": "RANGE",
+              "minimum": 1,
+              "maximum": 3
+            }
+          ]
+        }
+      }
+    },
+    "Library": {
+      "type": "object",
+      "displayName": "Library",
+      "description": "",
+      "summaryPattern": "{name}",
+      "properties": {
+        "name": {
+          "displayName": "Name",
+          "description": "Technology name as Dynatrace reports it",
+          "type": "text",
+          "default": "",
+          "nullable": false,
+          "constraints": [
+            {
+              "type": "NOT_BLANK"
+            }
+          ]
+        },
+        "minVersion": {
+          "displayName": "Lowest version",
+          "description": "For example 3.5.0",
+          "type": "text",
+          "default": "",
+          "nullable": false,
+          "constraints": [
+            {
+              "type": "NOT_BLANK"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "weightKeyExchange": {
+      "displayName": "Weight: key exchange",
+      "description": "Points out of 100. The four weights must add up to 100.",
+      "type": "integer",
+      "default": 45,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "weightProtocol": {
+      "displayName": "Weight: protocol",
+      "description": "Points out of 100. The four weights must add up to 100.",
+      "type": "integer",
+      "default": 20,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "weightLibrary": {
+      "displayName": "Weight: crypto library",
+      "description": "Points out of 100. The four weights must add up to 100.",
+      "type": "integer",
+      "default": 20,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "weightCertificate": {
+      "displayName": "Weight: certificate",
+      "description": "Points out of 100. The four weights must add up to 100.",
+      "type": "integer",
+      "default": 15,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "bandInProgress": {
+      "displayName": "In progress from",
+      "description": "Lowest score in this band",
+      "type": "integer",
+      "default": 40,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 1,
+          "maximum": 100
+        }
+      ]
+    },
+    "bandLargelyReady": {
+      "displayName": "Largely ready from",
+      "description": "Lowest score in this band",
+      "type": "integer",
+      "default": 70,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 1,
+          "maximum": 100
+        }
+      ]
+    },
+    "bandReady": {
+      "displayName": "Ready from",
+      "description": "Lowest score in this band",
+      "type": "integer",
+      "default": 90,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 1,
+          "maximum": 100
+        }
+      ]
+    },
+    "minCoverage": {
+      "displayName": "Lowest coverage to show a score",
+      "description": "Percent of known endpoints that need evidence",
+      "type": "integer",
+      "default": 50,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "readyCoverage": {
+      "displayName": "Lowest coverage for Ready",
+      "description": "Percent of known endpoints that need evidence",
+      "type": "integer",
+      "default": 80,
+      "nullable": false,
+      "constraints": [
+        {
+          "type": "RANGE",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ]
+    },
+    "endpoints": {
+      "displayName": "Endpoints",
+      "description": "Endpoints to track, and how critical each one is",
+      "type": "list",
+      "items": {
+        "type": {
+          "$ref": "#/types/Endpoint"
+        }
+      },
+      "minObjects": 0,
+      "maxObjects": 1000,
+      "default": [],
+      "nullable": false
+    },
+    "libraries": {
+      "displayName": "Libraries",
+      "description": "Lowest version of each library that supports ML-KEM",
+      "type": "list",
+      "items": {
+        "type": {
+          "$ref": "#/types/Library"
+        }
+      },
+      "minObjects": 0,
+      "maxObjects": 100,
+      "default": [
+        {
+          "name": "OPENSSL",
+          "minVersion": "3.5.0"
+        },
+        {
+          "name": "GO",
+          "minVersion": "1.24.0"
+        },
+        {
+          "name": "JAVA",
+          "minVersion": "27"
+        },
+        {
+          "name": "NODE_JS",
+          "minVersion": "24.5.0"
+        }
+      ],
+      "nullable": false
+    }
+  }
+}
