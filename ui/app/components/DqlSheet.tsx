@@ -7,7 +7,7 @@ import { showToast } from "@dynatrace/strato-components/notifications";
 import { Sheet } from "@dynatrace/strato-components/overlays";
 import { Paragraph, Text } from "@dynatrace/strato-components/typography";
 import React, { useRef, useState, type PropsWithChildren } from "react";
-import { checkColumns, type ColumnCheck, type Origin } from "../model/overrides";
+import { checkColumns, MAX_SHARED_LENGTH, type ColumnCheck, type Origin } from "../model/overrides";
 import { fingerprint, QUERIES } from "../model/queries";
 import type { QueryId, Row } from "../model/types";
 import { PreviewProvider, useAppState } from "../state/AppState";
@@ -111,6 +111,7 @@ const EditPane = ({ id, children }: PropsWithChildren<{ id: QueryId }>) => {
   const pane = useRef<HTMLDivElement>(null);
   const tested = preview?.dql === draft && preview.check.ok;
   const changed = draft.trim() !== active.dql.trim();
+  const tooLongToShare = draft.length > MAX_SHARED_LENGTH;
   const others = WIDGETS_BY_QUERY[id];
 
   const runPreview = async () => {
@@ -175,7 +176,7 @@ const EditPane = ({ id, children }: PropsWithChildren<{ id: QueryId }>) => {
         </Button>
         {!demo && (
           <Button
-            disabled={!tested || (!changed && active.origin !== "personal") || !canShareQueries || busy !== null}
+            disabled={!tested || (!changed && active.origin !== "personal") || !canShareQueries || tooLongToShare || busy !== null}
             onClick={() => void save("shared")}
           >
             Save for everyone
@@ -195,6 +196,11 @@ const EditPane = ({ id, children }: PropsWithChildren<{ id: QueryId }>) => {
       {!demo && !canShareQueries && (
         <Text textStyle="small">
           You can save for yourself. Saving for everyone needs write access to this app's settings.
+        </Text>
+      )}
+      {!demo && canShareQueries && tooLongToShare && (
+        <Text textStyle="small">
+          Only queries up to {MAX_SHARED_LENGTH} characters can be saved for everyone. This one has {draft.length}.
         </Text>
       )}
       {changed && !tested && !error && !preview && <Text textStyle="small">Run a preview before you save.</Text>}

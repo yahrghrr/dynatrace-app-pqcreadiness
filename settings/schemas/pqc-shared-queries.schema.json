@@ -17,7 +17,7 @@
       "type": "text",
       "default": "",
       "nullable": false,
-      "constraints": [{ "type": "NOT_BLANK" }, { "type": "UNIQUE" }]
+      "constraints": [{ "type": "NOT_BLANK" }]
     },
     "dql": {
       "displayName": "DQL",
@@ -26,7 +26,7 @@
       "subType": "multiline",
       "default": "",
       "nullable": false,
-      "constraints": [{ "type": "NOT_BLANK" }, { "type": "LENGTH", "maxLength": 20000 }]
+      "constraints": [{ "type": "NOT_BLANK" }, { "type": "LENGTH", "minLength": 1, "maxLength": 5000 }]
     },
     "basedOn": {
       "displayName": "Based on",
@@ -35,5 +35,6 @@
       "default": "",
       "nullable": false
     }
-  }
+  },
+  "schemaConstraints": [{ "type": "UNIQUE", "uniqueProperties": ["queryId"] }]
 }

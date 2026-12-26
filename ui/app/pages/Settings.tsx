@@ -85,7 +85,7 @@ export const Settings = () => {
       </Section>
       <Section
         title="Endpoints"
-        text="List the endpoints you care about. Ones that send no evidence lower the coverage, so nothing is missed silently. Endpoints found by other sources count as low criticality."
+        text="List up to 100 endpoints you care about. Ones that send no evidence lower the coverage, so nothing is missed silently. Endpoints found by other sources count as low criticality."
       >
         <FormField>
           <Label>Add endpoints, one per line. Port 443 is assumed.</Label>

@@ -7,6 +7,9 @@ export interface SavedQuery {
   basedOn: string;
 }
 
+/** Dynatrace allows at most 5000 characters in a settings text field. Personal queries have no such limit. */
+export const MAX_SHARED_LENGTH = 5000;
+
 export type SavedQueries = Partial<Record<QueryId, SavedQuery>>;
 export type Origin = "built-in" | "shared" | "personal" | "session";
 

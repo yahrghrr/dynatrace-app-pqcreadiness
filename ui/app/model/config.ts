@@ -1,5 +1,8 @@
 import type { AppConfig } from "./types";
 
+/** Dynatrace allows at most 100 entries in a settings list. */
+export const MAX_ENDPOINTS = 100;
+
 export const DEFAULT_CONFIG: AppConfig = {
   weights: { keyExchange: 45, protocol: 20, library: 20, certificate: 15 },
   bands: { inProgress: 40, largelyReady: 70, ready: 90 },
@@ -37,6 +40,9 @@ export function configProblem(config: AppConfig): string | null {
   }
   if (!(minCoverage >= 0 && minCoverage <= readyCoverage && readyCoverage <= 100)) {
     return "Coverage limits must be between 0 and 100, and the one for Ready can't be the lower.";
+  }
+  if (config.endpoints.length > MAX_ENDPOINTS) {
+    return `You can list up to ${MAX_ENDPOINTS} endpoints. This list has ${config.endpoints.length}.`;
   }
   if (config.endpoints.some((e) => !isEndpoint(e.endpoint))) {
     return "Write each endpoint as host:port, for example shop.example.com:443.";
