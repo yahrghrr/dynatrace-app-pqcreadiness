@@ -49,12 +49,15 @@ average, weighted by criticality. Endpoints without evidence lower the coverage,
 no score, and "Ready" needs 90 points and 80% coverage. All of these are starting points that you can change in Settings.
 They are not an industry standard.
 
+Dynatrace limits settings to 100 listed endpoints, and to 5000 characters for a query saved for everyone.
+
 ## Not yet proven
 
 - The queries for nginx logs, CloudTrail and synthetic results follow the published formats and return the right columns
   for sample records. They have not run on real records of those kinds.
-- The app has been tested in a browser with its production build, but not yet installed in a Dynatrace environment. The
-  shared settings schemas are first checked by Dynatrace when you deploy.
+- The app installs in a Dynatrace environment, and saving queries and settings works against its real storage. The tests
+  ran the production build outside the Dynatrace page, so features the page itself adds, such as **Open with**, are not
+  covered.
 - AWS load balancer logs are not read yet.
 
 ## Develop

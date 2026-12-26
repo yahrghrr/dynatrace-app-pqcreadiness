@@ -3,8 +3,8 @@
   "environmentUrl": "https://abc12345.apps.dynatrace.com/",
   "app": {
     "name": "PQC Readiness",
-    "version": "0.1.0",
-    "description": "Shows how ready your endpoints are for post-quantum cryptography, using data already in Dynatrace.",
+    "version": "0.1.1",
+    "description": "Shows how ready your endpoints are for post-quantum cryptography.",
     "id": "my.pqc.readiness",
     "scopes": [
       {

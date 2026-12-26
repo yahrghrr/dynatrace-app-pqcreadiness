@@ -212,7 +212,7 @@
         }
       },
       "minObjects": 0,
-      "maxObjects": 1000,
+      "maxObjects": 100,
       "default": [],
       "nullable": false
     },

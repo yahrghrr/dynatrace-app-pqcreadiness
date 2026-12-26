@@ -181,6 +181,9 @@ describe("bands, actions and configuration", () => {
     expect(configProblem(DEFAULT_CONFIG)).toBeNull();
     expect(configProblem(config({ weights: { keyExchange: 50, protocol: 20, library: 20, certificate: 15 } }))).toMatch(/100/);
     expect(configProblem(config({ endpoints: [{ endpoint: "no-port", criticality: 1 }] }))).toMatch(/host:port/);
+    const many = Array.from({ length: 101 }, (_, i) => ({ endpoint: `host${i}:443`, criticality: 1 as const }));
+    expect(configProblem(config({ endpoints: many }))).toMatch(/up to 100/);
+    expect(configProblem(config({ endpoints: many.slice(1) }))).toBeNull();
     expect(configProblem(config({ bands: { inProgress: 70, largelyReady: 40, ready: 90 } }))).toMatch(/rise/);
   });
 });

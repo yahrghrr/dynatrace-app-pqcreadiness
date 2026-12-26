@@ -41,7 +41,7 @@ export async function savePersonalQueries(queries: SavedQueries): Promise<void> 
 
 async function listObjects(schemaId: string) {
   const list = await appSettingsObjectsClient.getAppSettingsObjects({
-    filter: `schemaId = '${schemaId}'`,
+    schemaId,
     addFields: "value",
     pageSize: 500,
   });
